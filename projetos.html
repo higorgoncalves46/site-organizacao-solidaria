@@ -1,0 +1,147 @@
+!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organização Solidária - Projetos</title>
+
+<style>
+:root {
+  --cor-primaria: #004aad;
+  --cor-secundaria: #0077cc;
+  --cor-destaque: #f4b400;
+  --cor-sucesso: #34a853;
+  --cor-erro: #ea4335;
+  --cor-neutra-clara: #f5f5f5;
+  --cor-neutra-media: #999999;
+  --cor-neutra-escura: #222222;
+
+  --fonte-grande: 2.5rem;
+  --fonte-media: 1.8rem;
+  --fonte-normal: 1rem;
+  --fonte-pequena: 0.9rem;
+  --fonte-mini: 0.75rem;
+  --fonte-principal: "Arial", sans-serif;
+
+  --espaco-1: 8px;
+  --espaco-2: 16px;
+  --espaco-3: 24px;
+  --espaco-4: 32px;
+  --espaco-5: 48px;
+  --espaco-6: 64px;
+}
+
+body { font-family: var(--fonte-principal); background-color: var(--cor-neutra-clara); color: var(--cor-neutra-escura); margin: 0; }
+
+header { background-color: var(--cor-primaria); color: white; padding: var(--espaco-2); display: flex; justify-content: space-between; align-items: center; position: relative; }
+header h1 { font-size: var(--fonte-media); margin: 0; }
+
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--espaco-3); }
+nav ul li { position: relative; }
+nav a { color: white; text-decoration: none; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+
+/* Dropdown */
+.submenu { display: none; position: absolute; top: 100%; left: 0; background-color: var(--cor-primaria); padding: var(--espaco-2) 0; border-radius: 4px; min-width: 150px; z-index: 10; }
+.submenu li { padding: var(--espaco-1) var(--espaco-3); }
+.submenu li a { color: white; }
+nav ul li:hover .submenu { display: block; }
+
+/* Hamburger */
+.menu-hamburguer { display: none; font-size: 2rem; cursor: pointer; }
+@media (max-width: 768px) {
+  nav ul { display: none; flex-direction: column; background-color: var(--cor-primaria); width: 100%; position: absolute; top: 60px; left: 0; }
+  nav ul.show { display: flex; }
+  .menu-hamburguer { display: block; }
+}
+
+/* MAIN */
+main { padding: var(--espaco-5); }
+main h2 { text-align: center; font-size: var(--fonte-grande); color: var(--cor-primaria); margin-bottom: var(--espaco-4); }
+
+.grid-projetos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--espaco-3); }
+
+.card { background: white; border-radius: 8px; padding: var(--espaco-3); box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; }
+.card:hover { transform: translateY(-5px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+
+.card img { width: 100%; border-radius: 8px; margin-bottom: var(--espaco-2); }
+.card h3 { color: var(--cor-primaria); font-size: var(--fonte-media); margin-bottom: var(--espaco-2); }
+.card p { font-size: var(--fonte-normal); margin-bottom: var(--espaco-2); }
+.card .tag { background-color: var(--cor-destaque); color: black; padding: 4px 8px; border-radius: 4px; font-size: var(--fonte-mini); font-weight: bold; display: inline-block; margin-bottom: var(--espaco-2); }
+
+.card button { background-color: var(--cor-primaria); color: white; border: none; border-radius: 4px; padding: var(--espaco-1) var(--espaco-2); cursor: pointer; transition: background-color 0.3s ease; }
+.card button:hover { background-color: var(--cor-secundaria); }
+
+/* FOOTER */
+footer { background-color: var(--cor-primaria); color: white; text-align: center; padding: var(--espaco-2); margin-top: var(--espaco-5); }
+footer a { color: var(--cor-destaque); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* BREAKPOINTS */
+@media (max-width: 480px) {}
+@media (max-width: 768px) {}
+@media (max-width: 992px) {}
+@media (max-width: 1200px) {}
+@media (max-width: 1400px) {}
+</style>
+</head>
+
+<body>
+<header>
+  <h1>Organização Solidária</h1>
+  <div class="menu-hamburguer" onclick="toggleMenu()">☰</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li class="dropdown">
+        <a href="#">Projetos ▼</a>
+        <ul class="submenu">
+          <li><a href="#">Educação</a></li>
+          <li><a href="#">Alimentação</a></li>
+          <li><a href="#">Meio Ambiente</a></li>
+        </ul>
+      </li>
+      <li><a href="cadastro.html">Cadastro</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <h2>Nossos Projetos Sociais</h2>
+  <div class="grid-projetos">
+    <div class="card">
+      <img src="imagens/projeto1.jpg" alt="Educação">
+      <span class="tag">Educação</span>
+      <h3>Educação para Todos</h3>
+      <p>Oferecemos cursos e oficinas gratuitas para crianças e jovens em situação de vulnerabilidade social.</p>
+      <button>Saiba Mais</button>
+    </div>
+    <div class="card">
+      <img src="imagens/projeto2.jpg" alt="Alimentação">
+      <span class="tag">Alimentação</span>
+      <h3>Combate à Fome</h3>
+      <p>Distribuímos alimentos e cestas básicas para famílias carentes em comunidades locais.</p>
+      <button>Saiba Mais</button>
+    </div>
+    <div class="card">
+      <img src="imagens/projeto3.jpg" alt="Meio Ambiente">
+      <span class="tag">Meio Ambiente</span>
+      <h3>Verde Esperança</h3>
+      <p>Iniciativas voltadas ao reflorestamento e à conscientização ambiental nas escolas públicas.</p>
+      <button>Saiba Mais</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>Entre em contato: <a href="mailto:contato@organizacao.org">contato@organizacao.org</a></p>
+  <p>&copy; 2025 Organização Solidária. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.querySelector("nav ul").classList.toggle("show");
+}
+</script>
+</body>
+</html>

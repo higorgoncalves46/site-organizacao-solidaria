@@ -1,0 +1,153 @@
+!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Organização Solidária - Cadastro</title>
+
+<style>
+:root {
+  --cor-primaria: #004aad;
+  --cor-secundaria: #0077cc;
+  --cor-destaque: #f4b400;
+  --cor-sucesso: #34a853;
+  --cor-erro: #ea4335;
+  --cor-neutra-clara: #f5f5f5;
+  --cor-neutra-media: #999999;
+  --cor-neutra-escura: #222222;
+
+  --fonte-grande: 2.5rem;
+  --fonte-media: 1.8rem;
+  --fonte-normal: 1rem;
+  --fonte-pequena: 0.9rem;
+  --fonte-mini: 0.75rem;
+  --fonte-principal: "Arial", sans-serif;
+
+  --espaco-1: 8px;
+  --espaco-2: 16px;
+  --espaco-3: 24px;
+  --espaco-4: 32px;
+  --espaco-5: 48px;
+  --espaco-6: 64px;
+}
+
+body { font-family: var(--fonte-principal); background-color: var(--cor-neutra-clara); color: var(--cor-neutra-escura); margin: 0; }
+
+header { background-color: var(--cor-primaria); color: white; padding: var(--espaco-2); display: flex; justify-content: space-between; align-items: center; position: relative; }
+header h1 { font-size: var(--fonte-media); margin: 0; }
+
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--espaco-3); }
+nav ul li { position: relative; }
+nav a { color: white; text-decoration: none; font-weight: bold; }
+nav a:hover { text-decoration: underline; }
+
+/* Dropdown */
+.submenu { display: none; position: absolute; top: 100%; left: 0; background-color: var(--cor-primaria); padding: var(--espaco-2) 0; border-radius: 4px; min-width: 150px; z-index: 10; }
+.submenu li { padding: var(--espaco-1) var(--espaco-3); }
+.submenu li a { color: white; }
+nav ul li:hover .submenu { display: block; }
+
+/* Hamburger */
+.menu-hamburguer { display: none; font-size: 2rem; cursor: pointer; }
+@media (max-width: 768px) {
+  nav ul { display: none; flex-direction: column; background-color: var(--cor-primaria); width: 100%; position: absolute; top: 60px; left: 0; }
+  nav ul.show { display: flex; }
+  .menu-hamburguer { display: block; }
+}
+
+/* FORMULÁRIO */
+main { padding: var(--espaco-5); display: flex; justify-content: center; }
+form { background-color: white; padding: var(--espaco-4); border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: var(--espaco-3); }
+form h2 { text-align: center; color: var(--cor-primaria); font-size: var(--fonte-grande); margin-bottom: var(--espaco-3); }
+
+label { font-weight: bold; font-size: var(--fonte-pequena); color: var(--cor-neutra-escura); }
+input, textarea, select { padding: var(--espaco-2); border-radius: 4px; border: 1px solid var(--cor-neutra-media); font-size: var(--fonte-normal); width: 100%; transition: border-color 0.3s, box-shadow 0.3s; }
+input:focus, textarea:focus, select:focus { border-color: var(--cor-secundaria); box-shadow: 0 0 5px rgba(0,0,0,0.1); outline: none; }
+input:valid { border-color: var(--cor-sucesso); }
+input:invalid { border-color: var(--cor-erro); }
+
+button { background-color: var(--cor-primaria); color: white; border: none; border-radius: 4px; padding: var(--espaco-2); font-size: var(--fonte-normal); cursor: pointer; transition: background-color 0.3s ease, transform 0.2s ease; }
+button:hover { background-color: var(--cor-secundaria); transform: scale(1.02); }
+button:active { transform: scale(0.98); }
+button:disabled { background-color: var(--cor-neutra-media); cursor: not-allowed; }
+
+/* ALERT */
+.alert { display: none; padding: var(--espaco-2); border-radius: 4px; margin-bottom: var(--espaco-2); font-weight: bold; }
+.success { background-color: var(--cor-sucesso); color: white; }
+
+footer { background-color: var(--cor-primaria); color: white; text-align: center; padding: var(--espaco-2); margin-top: var(--espaco-5); }
+footer a { color: var(--cor-destaque); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+</style>
+</head>
+
+<body>
+<header>
+  <h1>Organização Solidária</h1>
+  <div class="menu-hamburguer" onclick="toggleMenu()">☰</div>
+  <nav>
+    <ul>
+      <li><a href="index.html">Início</a></li>
+      <li class="dropdown">
+        <a href="#">Projetos ▼</a>
+        <ul class="submenu">
+          <li><a href="#">Educação</a></li>
+          <li><a href="#">Alimentação</a></li>
+          <li><a href="#">Meio Ambiente</a></li>
+        </ul>
+      </li>
+      <li><a href="cadastro.html">Cadastro</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<form>
+  <h2>Cadastro de Voluntário</h2>
+  <div class="alert success" id="alerta">Cadastro enviado com sucesso!</div>
+
+  <label for="nome">Nome Completo:</label>
+  <input type="text" id="nome" name="nome" required placeholder="Digite seu nome completo">
+
+  <label for="email">E-mail:</label>
+  <input type="email" id="email" name="email" required placeholder="exemplo@email.com">
+
+  <label for="telefone">Telefone:</label>
+  <input type="tel" id="telefone" name="telefone" required pattern="[0-9]{10,11}" placeholder="(xx) xxxxx-xxxx">
+
+  <label for="area">Área de Interesse:</label>
+  <select id="area" name="area" required>
+    <option value="">Selecione...</option>
+    <option value="educacao">Educação</option>
+    <option value="alimentacao">Alimentação</option>
+    <option value="meioambiente">Meio Ambiente</option>
+    <option value="saude">Saúde</option>
+  </select>
+
+  <label for="mensagem">Mensagem:</label>
+  <textarea id="mensagem" name="mensagem" rows="4" placeholder="Escreva uma breve mensagem..."></textarea>
+
+  <button type="submit">Enviar Cadastro</button>
+</form>
+</main>
+
+<footer>
+<p>Entre em contato: <a href="mailto:contato@organizacao.org">contato@organizacao.org</a></p>
+<p>&copy; 2025 Organização Solidária. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.querySelector("nav ul").classList.toggle("show");
+}
+
+const form = document.querySelector("form");
+const alerta = document.getElementById("alerta");
+form.addEventListener("submit", function(e){
+  e.preventDefault();
+  alerta.style.display = "block";
+  setTimeout(()=>{ alerta.style.display = "none"; }, 3000);
+});
+</script>
+</body>
+</html>
